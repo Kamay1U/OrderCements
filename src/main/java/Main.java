@@ -25,7 +25,7 @@ public class Main {
         System.out.println(alg.sortOrders(orders).get(12));
         System.out.println("Стоимость итоговая с учетом скидки: "+ alg.calculate(orders));
 
-        Map<String, Double> sortedOrders =  alg.calculate(orders);
+        List<Order> sortedOrders =  alg.calculate(orders);
         fileService.writeOrders(sortedOrders);
 
 

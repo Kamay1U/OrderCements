@@ -23,9 +23,9 @@ public class FileService {
 
         return orders;
     }
-    public void writeOrders(Map<String, Double> sortedOrders) throws IOException{
-        List<String> lines = sortedOrders.entrySet().stream()
-                .map(entry -> entry.getKey() + " — " + entry.getValue())
+    public void writeOrders(List<Check> sortedOrders) throws IOException{
+        List<Check> lines = sortedOrders.stream()
+                .map(Check::toString)
                 .toList();
         Files.write(Path.of("sorted_orders.txt"), lines);
     }

@@ -23,7 +23,7 @@ public class Algoritm {
 
 //         return sortedOrders;
 
-    public Map<String, Double> calculate(List<Order> sortedOrders) {
+    public List<Check> calculate(List<Order> sortedOrders) {
 //        List<Order> sortedOrders = List.of();
         Map<String, Double> calculate = new HashMap<>();
 

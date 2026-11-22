@@ -17,6 +17,12 @@ public class Check {
     public int getSum() {
         return sum;
     }
+    @Override
+    public String toString() {
+        return "Название компании: " + companyName
+                + ", суммарная стоимость: " + sum;
+    }
+
 
 
 }
