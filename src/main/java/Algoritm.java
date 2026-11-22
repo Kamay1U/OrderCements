@@ -16,15 +16,9 @@ public class Algoritm {
         return sortedOrders;
 
     }
-//    public List<Order> sort(List<Order> sortedOrders){
-//        Algoritm alg = new Algoritm();
-//        List<Order> a;
-//        List<Order> a = alg.sortOrders(orders);
-
-//         return sortedOrders;
 
     public List<Check> calculate(List<Order> sortedOrders) {
-//        List<Order> sortedOrders = List.of();
+
         Map<String, Double> calculate = new HashMap<>();
 
 
