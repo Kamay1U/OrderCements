@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class FileService {
 
@@ -21,5 +22,11 @@ public class FileService {
         }
 
         return orders;
+    }
+    public void writeOrders(Map<String, Double> sortedOrders) throws IOException{
+        List<String> lines = sortedOrders.entrySet().stream()
+                .map(entry -> entry.getKey() + " — " + entry.getValue())
+                .toList();
+        Files.write(Path.of("sorted_orders.txt"), lines);
     }
 }

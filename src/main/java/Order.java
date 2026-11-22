@@ -6,11 +6,15 @@ public class Order {
     int quantity;
     LocalDateTime dateTime;
 
+
     public Order(String nameCompany, int quantity, LocalDateTime dateTime) {
         this.nameCompany = nameCompany;
         this.quantity = quantity;
         this.dateTime = dateTime;
     }
+
+
+
 
     @Override
     public String toString() {
@@ -18,4 +22,15 @@ public class Order {
                 + ", количество: " + quantity
                 + ", Дата и время: " + dateTime;
     }
+    public LocalDateTime getDateTime() {
+        return dateTime;
+    }
+    public int getQuantity(){
+        return quantity;
+    }
+    public String getNameCompany(){
+        return nameCompany;
+    }
+
+
 }
