@@ -1,5 +1,6 @@
-import java.util.List;
 
 public interface ParserAdapter {
-    List<Order> parseOrder();
+
+    Order parseOrder(String line);
+
 }

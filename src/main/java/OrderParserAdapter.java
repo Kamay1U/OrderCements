@@ -5,7 +5,6 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import static jdk.internal.org.jline.utils.InfoCmp.Capability.lines;
 
 public class OrderParserAdapter implements ParserAdapter {
     private OrderParser parsers = new OrderParser();
@@ -14,13 +13,9 @@ public class OrderParserAdapter implements ParserAdapter {
     @Override
     public Order parseOrder(String line) {
 
-
-
         String replaced = line.replace("//|", "#");
-        parsers.parseOrder(replaced);
 
-
-        return parseOrder(replaced);
+        return parsers.parseOrder(replaced);
     }
 }
 
