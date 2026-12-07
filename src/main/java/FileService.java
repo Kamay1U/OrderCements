@@ -6,11 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.stream.Collectors.toList;
+
 public class FileService {
 
     public List<Order> readOrders() throws IOException {
         List<String> lines = Files.readAllLines(
-                Path.of("D:\\JAVAproject\\TestCement\\untitled\\discount_day.txt")
+                Path.of("D:\\JAVAproject\\TestCement\\untitled")
         );
 
         List<Order> orders = new ArrayList<>();
@@ -21,10 +23,11 @@ public class FileService {
             orders.add(orderItem);
         }
 
+
         return orders;
     }
     public void writeOrders(List<Check> sortedOrders) throws IOException{
-        List<Check> lines = sortedOrders.stream()
+        List<String> lines = sortedOrders.stream()
                 .map(Check::toString)
                 .toList();
         Files.write(Path.of("sorted_orders.txt"), lines);

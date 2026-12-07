@@ -20,25 +20,29 @@ public class Algoritm {
     public List<Check> calculate(List<Order> sortedOrders) {
 
         Map<String, Double> calculate = new HashMap<>();
+        List<Order> sortedOrdersForCalculate = sortOrders(sortedOrders);
 
 
-        for (int i = 0; i < sortedOrders.size(); i++) {
-            int quantity = sortedOrders.get(i).getQuantity();
-            String companyName = sortedOrders.get(i).getNameCompany();
+        for (int i = 0; i < sortedOrdersForCalculate.size(); i++) {
+            double quantity = sortedOrdersForCalculate.get(i).getQuantity();
+            String companyName = sortedOrdersForCalculate.get(i).getNameCompany();
             double numberDiscount = (50 - i * 5)/100.00;
 
             if (numberDiscount <= 0) {
                 numberDiscount = 0;
             }
-            double sum = quantity  * 10 *  (1 - numberDiscount);
+            Double sum = quantity  * 10 *  (1 - numberDiscount);
 
             calculate.merge(companyName, sum, Double:: sum);
 
 
         }
+        List<Check> calculator = calculate.entrySet().stream()
+                .map(entry -> new Check( entry.getKey(), entry.getValue()))
+                .toList();
 
 
-        return calculate;
+        return calculator;
 
 
 

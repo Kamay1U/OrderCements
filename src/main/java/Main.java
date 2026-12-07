@@ -23,6 +23,7 @@ public class Main {
         System.out.println(alg.sortOrders(orders).get(12));
         System.out.println("Стоимость итоговая с учетом скидки: "+ alg.calculate(orders));
 
+
         List<Check> sortedOrders =  alg.calculate(orders);
         fileService.writeOrders(sortedOrders);
 

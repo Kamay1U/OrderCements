@@ -4,9 +4,9 @@ public class Check {
 
 
     String companyName;
-    int sum;
+    double sum;
 
-    public Check(String companyName, int sum) {
+    public Check(String companyName, double sum) {
         this.companyName = companyName;
         this.sum = sum;
     }
@@ -14,7 +14,7 @@ public class Check {
         return companyName;
     }
 
-    public int getSum() {
+    public double getSum() {
         return sum;
     }
     @Override
